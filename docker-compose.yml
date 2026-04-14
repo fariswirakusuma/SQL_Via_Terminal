@@ -1,0 +1,18 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: latihan_4_sql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: databasetest
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysqldata:/var/lib/mysql
+      - ./setup.sql:/docker-entrypoint-initdb.d/setup.sql
+      - ./departments.csv:/var/lib/mysql-files/departments.csv
+      - ./employees.csv:/var/lib/mysql-files/employees.csv
+      - ./projects.csv:/var/lib/mysql-files/projects.csv
+
+volumes:
+  mysqldata:
